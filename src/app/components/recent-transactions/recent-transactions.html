@@ -1,0 +1,20 @@
+<div class="widget recent-transactions">
+  <div class="transactions-list">
+    @for (transaction of transactions; track transaction.id) {
+      <div class="transaction-item">
+        <div class="transaction-icon" [class]="'icon-' + transaction.color">
+          <i class="bi" [class]="getIconClass(transaction.icon)"></i>
+        </div>
+
+        <div class="transaction-details">
+          <h6 class="transaction-title">{{ transaction.title }}</h6>
+          <p class="transaction-date">{{ transaction.date }}</p>
+        </div>
+        
+        <div class="transaction-amount" [class]="getAmountClass(transaction.amount)">
+          {{ transaction.amount }}
+        </div>
+      </div>
+    }
+  </div>
+</div>

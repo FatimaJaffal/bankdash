@@ -1,0 +1,31 @@
+.widget {
+  .chart-container {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .widget {
+    &.chart-container {
+      max-height: 220px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .widget {
+    .chart-container {
+      height: 180px;
+    }
+  }
+}
+

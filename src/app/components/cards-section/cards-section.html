@@ -1,0 +1,48 @@
+<div class="cards-section">
+  <div class="cards-container">
+    @for (card of cards; track card.id) {
+      <div class="credit-card" [class.active]="card.isActive">
+        <div class="card-content">
+          <div class="card-header">
+            <div class="balance-info">
+              <span class="balance-label">Balance</span>
+              <h4 class="balance-amount">{{ card.balance }}</h4>
+            </div>
+            <div class="card-chip">
+               <img [src]="card.isActive ? '../../../assets/white_chip_card.svg' : '../../../assets/black_chip_card.svg'" width="50" height="50">
+            </div>
+          </div>
+           
+          <div class="card-details">
+            <div class="card-holder">
+              <span class="label">CARD HOLDER</span>
+              <span class="value">{{ card.cardHolder }}</span>
+            </div>
+            <div class="valid-thru">
+              <span class="label">VALID THRU</span>
+              <span class="value">{{ card.validThru }}</span>
+            </div>
+          </div>
+           
+          <div class="card-footer">
+            <div class="footer-content">
+              <div class="card-number">
+                {{ card.cardNumber }}
+              </div>
+              <div class="card-logo">
+                <svg width="44" height="30" viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="15" cy="15" r="15" 
+                          [attr.fill]="card.isActive ? 'white' : '#9199AF'" 
+                          fill-opacity="0.5"/>
+                  <circle cx="29" cy="15" r="15" 
+                          [attr.fill]="card.isActive ? 'white' : '#9199AF'" 
+                          fill-opacity="0.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

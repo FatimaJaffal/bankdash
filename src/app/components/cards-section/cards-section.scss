@@ -1,0 +1,229 @@
+.cards-section {
+  height: 100%;
+  .cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 100%;
+
+    .credit-card {
+      background: #FFFFFF;
+      border-radius: 1.5rem;
+      padding: 0;
+      color: #343C6A;
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      min-height: 235px;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      &.active {
+        background: linear-gradient(107.38deg, #4C49ED 2.61%, #0A06F4 101.2%);
+        color: #FFFFFF;
+        box-shadow: 0 8px 30px rgba(76, 73, 237, 0.3);
+      }
+
+      .card-content {
+        position: relative;
+        z-index: 2;
+        padding: 1.5rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        .balance-info {
+          .balance-label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+
+          .balance-amount {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0.5rem 0 0;
+            letter-spacing: 0.02em;
+          }
+        }
+      }
+
+      .card-details {
+        display: flex;
+        gap: 4rem;
+
+        .card-holder,
+        .valid-thru {
+          .label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            display: block;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+
+          .value {
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: block;
+          }
+        }
+      }
+      
+      .card-footer {
+        position: relative;
+        background: #F5F7FA;
+        margin: 0 -1.5rem -1.5rem;
+        padding: 1rem 1.5rem;
+        border-radius: 0 0 1.5rem 1.5rem;
+        
+
+        .footer-content {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          padding-top: 0.5rem;
+        }
+      }
+
+      &.active .card-footer {
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      &:not(.active) .card-footer {
+        border-top: 1px solid #DFEAF2;
+        background-color: #FFFFFF;
+      }
+      
+      .card-number {
+        font-size: 1.375rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+      }
+
+      .card-logo {
+        svg {
+          opacity: 0.8;
+          transition: opacity 0.3s ease;
+        }
+      }
+
+      &.active .card-logo svg {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+   .cards-section {
+    .cards-container {
+      display: flex;
+      flex-direction: row;
+      flex-wrap:nowrap;
+      gap: 0.5rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-section {
+    .cards-container {
+      .credit-card {
+        flex: 1;
+        min-height: 200px;
+        min-width: 50%;
+        
+        .card-content {
+          padding: 1.25rem;
+          gap: 1.5rem;
+        }
+        
+        .card-header {
+          .balance-info {
+            .balance-amount {
+              font-size: 1.25rem;
+            }
+          }
+        }
+        
+        .card-details {
+          gap: 2rem;
+        }
+        
+        .card-number {
+          font-size: 1.125rem;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .cards-section {
+    .cards-container {
+      gap: 1rem;
+      
+      .credit-card {
+        min-width: 240px;
+        min-height: 160px;
+        max-height: 220px;
+        
+        .card-content {
+          padding: 1.25rem;
+          gap: 0.5rem; 
+        }
+        
+        .card-header {
+          .card-chip img {
+            width: 40px;
+            height: 40px;
+          }
+          .balance-info {
+            .balance-amount {
+              font-size: 1.3rem;
+            }
+          }
+        }
+        
+        .card-details {
+          gap: 2.5rem; 
+          
+          .card-holder,
+          .valid-thru {
+            .value {
+              font-size: 0.8rem;
+            }
+          }
+        }
+        
+        .card-footer {
+          .card-number {
+            font-size: 0.85rem;
+          }
+        }
+      }
+    }
+  }
+}

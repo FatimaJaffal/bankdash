@@ -1,0 +1,25 @@
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <img src="assets/logo.png" width="35" height="30" />
+      </div>
+      <span class="logo-text">BankDash.</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      @for (item of menuItems; track item.route) {
+        <li class="nav-item">
+          <a [routerLink]="item.route" 
+              class="nav-link" 
+              [class.active]="item.active">
+            <i class="bi" [class]="'bi-' + item.icon"></i>
+            <span class="nav-text">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</div>

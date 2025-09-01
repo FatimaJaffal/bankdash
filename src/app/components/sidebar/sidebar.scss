@@ -1,0 +1,145 @@
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background: #FFFFFF;
+  border-right: 1px solid #E6EFF5;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+
+  .sidebar-header {
+    padding: 1.5rem 2rem;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      .logo-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-text {
+        font-size: 1.75rem;
+        font-weight: 900;
+        color: #343C6A;
+        letter-spacing: -0.02em;
+      }
+    }
+  }
+
+  .sidebar-nav {
+    padding: 1.5rem 0;
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      .nav-item {
+        margin: 0.25rem 0;
+
+        .nav-link {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1rem 1.5rem;
+          color: #B1B1B1;
+          text-decoration: none;
+          transition: all 0.3s ease;
+          border-left: 3px solid transparent;
+          position: relative;
+
+          &:hover {
+            color: #2D60FF;
+            background-color: rgba(57, 106, 255, 0.05);
+          }
+
+          &.active {
+            color: #2D60FF;
+            background-color: rgba(57, 106, 255, 0.1);
+            border-left-color: #2D60FF;
+            border-left-width: 0.3rem;
+            font-weight: 600;
+          }
+
+          .nav-icon {
+            color: #B1B1B1;
+            font-size: 1.25rem;
+            width: 20px;
+            display: flex;
+            justify-content: center;
+          }
+
+          .nav-text {
+            font-weight: 500;
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    
+    &.show {
+      transform: translateX(0);
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .sidebar {
+    width: 200px;
+    
+    .sidebar-header {
+      padding: 1.5rem 1rem;
+      
+      .logo {
+        gap: 0.5rem;
+        
+        .logo-text {
+          font-size: 1.5rem;
+        }
+      }
+    }
+    
+    .sidebar-nav {
+      .nav-list {
+        .nav-item {
+          .nav-link {
+            padding: 0.875rem 1rem;
+            gap: 0.75rem;
+            
+            .nav-text {
+              font-size: 0.9rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

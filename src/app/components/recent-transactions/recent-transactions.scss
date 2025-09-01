@@ -1,0 +1,250 @@
+.widget {
+  &.recent-transactions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: visible;
+
+    .transactions-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      .transaction-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        transition: all 0.3s ease;
+
+        &:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+
+        &:first-child {
+          padding-top: 0;
+        }
+
+        &:hover {
+          background-color: rgba(57, 106, 255, 0.02);
+          border-radius: 0.75rem;
+          padding-left: 0.5rem;
+          padding-right: 0.5rem;
+        }
+
+        .transaction-icon {
+          width: 3.5rem;
+          height: 3.5rem;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          &.icon-warning {
+            background: linear-gradient(135deg, #FFF5D9 0%, #FFE4A3 100%);
+            color: #FFBB38;
+          }
+
+          &.icon-primary {
+            background: linear-gradient(135deg, #E7EDFF 0%, #D1DDFF 100%);
+            color: #396AFF;
+          }
+
+          &.icon-success {
+            background: linear-gradient(135deg, #DCFAF8 0%, #B8F4F0 100%);
+            color: #16DBCC;
+          }
+
+          i {
+            font-size: 1.5rem;
+          }
+        }
+
+        .transaction-details {
+          flex: 1;
+          min-width: 0;
+          overflow: hidden;
+
+          .transaction-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #232323;
+            margin: 0 0 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+          }
+
+          .transaction-date {
+            font-size: 0.9rem;
+            color: #718EBF;
+            margin: 0;
+            opacity: 0.8;
+          }
+        }
+
+        .transaction-amount {
+          font-size: 1rem;
+          font-weight: 600;
+          white-space: nowrap;
+
+          &.amount-positive {
+            color: #41D4A8;
+          }
+
+          &.amount-negative {
+            color: #FF4B4A;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .widget {
+    &.recent-transactions {
+      .transactions-list {
+        .transaction-item {
+          padding: 0.75rem 0;
+          
+          .transaction-icon {
+            width: 3rem;
+            height: 3rem;
+            
+            i {
+              font-size: 1.25rem;
+            }
+          }
+          
+          .transaction-details {
+            .transaction-title {
+              font-size: 0.9rem;
+            }
+            
+            .transaction-date {
+              font-size: 0.8rem;
+            }
+          }
+          
+          .transaction-amount {
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .widget {
+    &.recent-transactions {
+      min-width: 240px;
+      width: 240px;
+      min-height: 160px;
+      height: 220px;
+      overflow: visible;
+      padding: 1.5rem 1rem 0.8rem;
+      
+      .transactions-list {
+        .transaction-item {
+          padding: 0.8rem 0;
+          gap: 0.5rem;
+          display: flex;
+          align-items: center;
+          
+          &:last-child {
+            padding-bottom: 0;
+          }
+          
+          .transaction-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            flex-shrink: 0;
+            
+            i {
+              font-size: 1.1rem;
+            }
+          }
+          
+          .transaction-details {
+            flex: 1;
+            min-width: 0;
+            max-width: 125px;
+            overflow: hidden;
+            
+            .transaction-title {
+              font-size: 0.85rem;
+              line-height: 1.3;
+              font-weight: 500;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: clip;
+              margin-bottom: 0.15rem;
+            }
+            
+            .transaction-date {
+              font-size: 0.72rem;
+              line-height: 1.2;
+              opacity: 0.8;
+            }
+          }
+          
+          .transaction-amount {
+            font-size: 0.8rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            text-align: right;
+            white-space: nowrap;
+            min-width: 55px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .widget {
+    &.recent-transactions {
+      min-width: 320px;
+      min-height: 200px;
+      max-height: 280px;
+      
+      .transactions-list {
+        .transaction-item {
+          padding: 0.875rem 0;
+          gap: 1rem;
+          
+          .transaction-icon {
+            width: 3.25rem;
+            height: 3.25rem;
+            
+            i {
+              font-size: 1.4rem;
+            }
+          }
+          
+          .transaction-details {
+            .transaction-title {
+              font-size: 0.975rem;
+              line-height: 1.3;
+            }
+            
+            .transaction-date {
+              font-size: 0.85rem;
+            }
+          }
+          
+          .transaction-amount {
+            font-size: 0.95rem;
+            min-width: fit-content;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+.widget {
+  &.weekly-activity {
+    .chart-container {
+      margin-top: auto;
+      margin-bottom: auto;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      padding: 1rem;
+      flex-shrink: 0;
+
+      canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
+
+    .chart-legend {
+      margin-bottom: 1.5rem;
+      margin-top: 0;
+      display: flex;
+      gap: 2rem;
+      justify-content: right;
+      flex-wrap: wrap;
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        .legend-color {
+          width: 15px;
+          height: 15px;
+          border-radius: 50%;
+
+          &.deposit {
+            background: #16DBCC; 
+          }
+
+          &.withdraw {
+            background: #FF82AC;
+          }
+        }
+
+        .legend-label {
+          font-size: 1rem;
+          color: #718EBF;
+          // font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .widget {
+    &.weekly-activity {
+      .chart-container {
+        height: 250px;
+        padding: 0.5rem;
+      }
+      
+      .chart-legend {
+        margin-bottom: 1rem;
+        gap: 1rem;
+        justify-content: center;
+        
+        .legend-item {
+          .legend-label {
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .widget {
+    &.weekly-activity {
+      .chart-container {
+        max-height: 250px;
+      }
+    }
+  }
+}
+
+@media (min-width: 1201px) and (max-width: 1440px) {
+  .widget {
+    &.weekly-activity {
+      .chart-container {
+        height: 280px;
+      }
+    }
+  }
+}
